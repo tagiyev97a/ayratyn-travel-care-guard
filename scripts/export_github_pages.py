@@ -60,6 +60,7 @@ async def main():
             for route in ROUTES:
                 await pg.goto(f"{BASE}/{route}", wait_until="networkidle")
                 await pg.wait_for_timeout(800)
+                await pg.evaluate("document.querySelectorAll('[data-reveal]').forEach(e=>e.setAttribute('data-reveal','shown'))")
                 html = await pg.content()
                 me = page_path(lang, route)
                 soup = BeautifulSoup(html, "lxml")
