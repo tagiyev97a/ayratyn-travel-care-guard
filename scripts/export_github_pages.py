@@ -1,6 +1,6 @@
 """Snapshot the running site into static pages under docs/ for GitHub Pages.
 Run with the dev server on :8080:  python3 scripts/export_github_pages.py"""
-import asyncio, hashlib, os, re, shutil, urllib.parse, requests
+import asyncio, copy, hashlib, os, re, shutil, urllib.parse, requests
 from pathlib import Path
 from bs4 import BeautifulSoup
 from playwright.async_api import async_playwright
@@ -46,8 +46,7 @@ dots.forEach(function(b,n){b.onclick=function(){show(n)}});btns[0].onclick=funct
 """
 
 async def main():
-    if OUT.exists(): shutil.rmtree(OUT)
-    (OUT / "assets").mkdir(parents=True)
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "carousel.js").write_text(CAROUSEL_JS)
     (OUT / ".nojekyll").write_text("")
     (OUT / "CNAME").write_text("www.ayratyn-hyzmat.com\n")
@@ -95,6 +94,16 @@ async def main():
                 out = OUT / me; out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_text("<!DOCTYPE html>\n" + str(soup).replace("<!DOCTYPE html>", ""))
                 print("wrote", me)
+                if lang == "en" and route == "travel":
+                    alias = copy.deepcopy(soup)
+                    for tag in alias.select("[href], [src]"):
+                        for attribute in ["href", "src"]:
+                            value = tag.get(attribute, "")
+                            if value and not value.startswith(("#", "http:", "https:", "mailto:", "tel:", "data:")):
+                                tag[attribute] = "../" + value
+                    legacy = OUT / "en" / "travel" / "index.html"
+                    legacy.parent.mkdir(parents=True, exist_ok=True)
+                    legacy.write_text("<!DOCTYPE html>\n" + str(alias).replace("<!DOCTYPE html>", ""))
             await ctx.close()
         await b.close()
     # Rewrite root-absolute url() inside CSS files
