@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useLang, ui } from "@/lib/i18n";
 import agencyLogo from "@/assets/ayratyn-thy.png.asset.json";
+import tidsLogo from "@/assets/iata-tids.png";
 import { Button } from "@/components/ui/button";
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
 
@@ -105,12 +106,15 @@ export function TidsRegistration() {
     <section className="border-b bg-background" aria-labelledby="tids-title">
       <div className="mx-auto max-w-6xl px-6 py-10 md:py-14">
         <div className="grid gap-6 border border-l-4 border-l-primary bg-card p-6 md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:p-8">
-          <div className="min-w-0">
+          <div className="flex min-w-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <img src={tidsLogo} alt="IATA TIDS Recognition Stamp" width={338} height={339} loading="lazy" className="h-auto w-32 shrink-0 object-contain" />
+            <div className="min-w-0">
             <h2 id="tids-title" className="font-display text-2xl font-medium leading-tight md:text-3xl">{c.title}</h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{c.description}</p>
             <a href="https://www.iata.org/tids/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
               {c.learn}<ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
+            </div>
           </div>
           <div className="border-t pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
             <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{c.code}</p>
