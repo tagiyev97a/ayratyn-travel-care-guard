@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, Check, Mail, MapPin, Phone, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
-import { TidsRegistration } from "@/components/TrustSections";
 import { travelContact, travelCopy, type TravelSection } from "./copy";
-import hero from "@/assets/travel-hero.webp";
+import hero from "@/assets/travel-hero-ashgabat.webp";
+import tidsLogo from "@/assets/iata-tids.webp";
 import aircraft from "@/assets/travel-aircraft.webp";
 import turkmenistan from "@/assets/travel-turkmenistan.webp";
 import world from "@/assets/travel-world.webp";
@@ -39,6 +39,7 @@ function ServiceSection({ content, image, alt, reverse = false, prominent = fals
 export function TourismPage() {
   const { lang } = useLang();
   const c = travelCopy[lang];
+  const tidsLabel = { en: "TIDS No.", tk: "TIDS belgisi:", ru: "Номер TIDS:" }[lang];
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const elements = mainRef.current?.querySelectorAll<HTMLElement>("[data-reveal]");
@@ -51,18 +52,20 @@ export function TourismPage() {
   }, [lang]);
   return (
     <main ref={mainRef}>
-      <section className="relative isolate flex min-h-[480px] items-end overflow-hidden bg-ink text-ink-foreground md:min-h-[560px]" aria-labelledby="tourism-title">
-        <img src={hero} alt={c.alt.hero} width={1920} height={960} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-ink/55" />
-        <div className="mx-auto w-full max-w-6xl px-6 py-14 md:py-20">
+      <section className="travel-hero relative isolate flex items-end overflow-hidden bg-ink text-ink-foreground" aria-labelledby="tourism-title">
+        <img src={hero} alt={c.alt.hero} width={2048} height={1066} fetchPriority="high" className="travel-hero-photo absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="travel-hero-shade" />
+        <div className="travel-hero-content mx-auto w-full max-w-6xl px-6">
+          <a className="travel-hero-tids" href="https://www.iata.org/tids/" target="_blank" rel="noopener noreferrer"><img src={tidsLogo} alt="IATA TIDS Recognition Stamp" width={2000} height={2000} /><span>{tidsLabel} 96259144</span></a>
+          <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em]">AÝRATYN HYZMAT</p>
           <h1 id="tourism-title" className="mt-5 max-w-3xl text-4xl font-medium leading-tight tracking-normal md:text-6xl">{c.heroTitle}</h1>
           <p className="mt-5 max-w-xl text-lg leading-7">{c.heroSubtitle}</p>
           <Button asChild size="lg" className="mt-8 h-auto min-h-12 max-w-full whitespace-normal bg-logo-surface py-3 text-logo-foreground shadow-none hover:bg-logo-surface/90"><a href="#travel-contact">{c.heroCta}<ArrowUpRight aria-hidden="true" /></a></Button>
+          </div>
         </div>
       </section>
       <ServiceSection content={c.agency} image={aircraft} alt={c.alt.aircraft} prominent logoAlt={c.alt.agencyLogo} />
-      <TidsRegistration />
       <ServiceSection content={c.turkmenistan} image={turkmenistan} alt={c.alt.turkmenistan} reverse />
       <ServiceSection content={c.world} image={world} alt={c.alt.world} />
       <ServiceSection content={c.hotels} image={hotel} alt={c.alt.hotel} reverse />

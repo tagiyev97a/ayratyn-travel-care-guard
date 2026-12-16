@@ -119,7 +119,7 @@ export const travelCopy: Record<Lang, TravelCopy> = {
     location: "Location",
     locationValue: "Ashgabat, Turkmenistan",
     alt: {
-      hero: "Traveller watching a passenger jet on the runway at sunset from an airport lounge",
+      hero: "White marble architecture and golden domes in Ashgabat with the snow-covered Kopet Dag mountains",
       aircraft: "Wide-body passenger aircraft climbing above the clouds",
       turkmenistan: "White marble buildings and golden domes along a boulevard in Ashgabat at sunset",
       world: "Istanbul skyline with mosques and ferries on the Bosphorus at sunset",
@@ -216,7 +216,7 @@ export const travelCopy: Record<Lang, TravelCopy> = {
     location: "Salgy",
     locationValue: "Aşgabat, Türkmenistan",
     alt: {
-      hero: "Gün ýaşyşynda howa menzilinden uçara seredýän syýahatçy",
+      hero: "Aşgabadyň ak mermer binalary, altyn gümmezleri we garly Köpetdag daglary",
       aircraft: "Bulutlaryň üstünde uçýan ýolagçy uçary",
       turkmenistan: "Gün ýaşyşynda Aşgabadyň ak mermer binalary we altyn gümmezleri",
       world: "Gün ýaşyşynda Stambulyň metjitleri we Bosfordaky gämiler",
@@ -313,7 +313,7 @@ export const travelCopy: Record<Lang, TravelCopy> = {
     location: "Адрес",
     locationValue: "Ашхабад, Туркменистан",
     alt: {
-      hero: "Путешественник в аэропорту смотрит на самолёт на закате",
+      hero: "Беломраморные здания и золотые купола Ашхабада на фоне заснеженных гор Копетдага",
       aircraft: "Пассажирский самолёт набирает высоту над облаками",
       turkmenistan: "Белые мраморные здания и золотые купола Ашхабада на закате",
       world: "Мечети Стамбула и паромы на Босфоре на закате",
