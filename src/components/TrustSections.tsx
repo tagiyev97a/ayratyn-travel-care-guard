@@ -75,6 +75,53 @@ export function AirlineAgentPanel() {
   );
 }
 
+
+// TIDS registration is distinct from IATA agency accreditation.
+const tidsCopy = {
+  tk: {
+    title: "IATA TIDS ulgamynda hasaba alnan agentlik",
+    description: "AÝRATYN HYZMAT syýahatçylyk pudagynyň halkara identifikasiýa ulgamynda (TIDS) hasaba alyndy.",
+    code: "TIDS belgisi",
+    learn: "TIDS barada",
+  },
+  en: {
+    title: "IATA TIDS registered agency",
+    description: "AÝRATYN HYZMAT is registered with the Travel Industry Designator Service (TIDS).",
+    code: "TIDS numeric code",
+    learn: "About TIDS",
+  },
+  ru: {
+    title: "Агентство, зарегистрированное в IATA TIDS",
+    description: "AÝRATYN HYZMAT зарегистрировано в международной системе идентификации участников туристической отрасли TIDS.",
+    code: "Номер TIDS",
+    learn: "О программе TIDS",
+  },
+};
+
+export function TidsRegistration() {
+  const { lang } = useLang();
+  const c = tidsCopy[lang];
+  return (
+    <section className="border-b bg-background" aria-labelledby="tids-title">
+      <div className="mx-auto max-w-6xl px-6 py-10 md:py-14">
+        <div className="grid gap-6 border border-l-4 border-l-primary bg-card p-6 md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:p-8">
+          <div className="min-w-0">
+            <h2 id="tids-title" className="font-display text-2xl font-medium leading-tight md:text-3xl">{c.title}</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{c.description}</p>
+            <a href="https://www.iata.org/tids/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+              {c.learn}<ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+          <div className="border-t pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{c.code}</p>
+            <p className="mt-2 text-3xl font-semibold tabular-nums tracking-wider text-primary md:text-4xl">96259144</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ProposalCTA() {
   const { lang } = useLang();
   const c = copy[lang];

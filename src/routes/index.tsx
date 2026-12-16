@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { PatternBorder } from "@/components/TurkmenPattern";
-import { AirlineAgentBand, ProposalCTA } from "@/components/TrustSections";
+import { AirlineAgentBand, ProposalCTA, TidsRegistration } from "@/components/TrustSections";
 import { ui, useLang } from "@/lib/i18n";
 import { certifications, clients, services, tel } from "@/lib/site";
 
@@ -58,6 +58,7 @@ function Index() {
       </section>
 
       <AirlineAgentBand />
+      <TidsRegistration />
 
       <section className="border-y">
         <div className="mx-auto max-w-6xl">

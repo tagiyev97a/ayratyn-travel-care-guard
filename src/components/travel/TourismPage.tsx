@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, Check, Mail, MapPin, Phone, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
+import { TidsRegistration } from "@/components/TrustSections";
 import { travelContact, travelCopy, type TravelSection } from "./copy";
 import hero from "@/assets/travel-hero.webp";
 import aircraft from "@/assets/travel-aircraft.webp";
@@ -61,6 +62,7 @@ export function TourismPage() {
         </div>
       </section>
       <ServiceSection content={c.agency} image={aircraft} alt={c.alt.aircraft} prominent logoAlt={c.alt.agencyLogo} />
+      <TidsRegistration />
       <ServiceSection content={c.turkmenistan} image={turkmenistan} alt={c.alt.turkmenistan} reverse />
       <ServiceSection content={c.world} image={world} alt={c.alt.world} />
       <ServiceSection content={c.hotels} image={hotel} alt={c.alt.hotel} reverse />
