@@ -1,4 +1,5 @@
 import type { T } from "./i18n";
+import tidsLogo from "@/assets/iata-tids.webp";
 import turkmenistanAirlines from "@/assets/turkmenistan-airlines.webp.asset.json";
 import belavia from "@/assets/belavia.webp.asset.json";
 import bouygues from "@/assets/bouygues.webp.asset.json";
@@ -87,6 +88,13 @@ export const clients: { name: T; logo?: string }[] = [
 ];
 
 export const certifications: { code: string; badge: string; name: T; note: T; pill?: T }[] = [
+  {
+    code: "IATA TIDS",
+    badge: tidsLogo,
+    name: { tk: "Travel Industry Designator Service", en: "Travel Industry Designator Service", ru: "Travel Industry Designator Service" },
+    pill: { tk: "Hasaba alnan", en: "Registered", ru: "Зарегистрировано" },
+    note: { tk: "TIDS belgisi: 96259144", en: "TIDS numeric code: 96259144", ru: "Номер TIDS: 96259144" },
+  },
   {
     code: "ISO 9001:2015",
     badge: iso9001.url,

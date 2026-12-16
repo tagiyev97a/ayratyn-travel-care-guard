@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { PatternBorder } from "@/components/TurkmenPattern";
-import { AirlineAgentBand, ProposalCTA, TidsRegistration } from "@/components/TrustSections";
+import { AirlineAgentBand, ProposalCTA } from "@/components/TrustSections";
 import { ui, useLang } from "@/lib/i18n";
 import { certifications, clients, services, tel } from "@/lib/site";
 
@@ -33,7 +33,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-6 py-20">
           <h2 id="certificates-title" className="text-3xl font-medium md:text-4xl">{t(ui.certificates)}</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{t(ui.certIntro)}</p>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {certifications.map((c) => (
               <li key={c.code} className="flex flex-col border bg-card p-6 md:p-8">
                 <div className="flex size-24 items-center justify-center border bg-logo-surface p-3 sm:size-28">
@@ -58,7 +58,6 @@ function Index() {
       </section>
 
       <AirlineAgentBand />
-      <TidsRegistration />
 
       <section className="border-y">
         <div className="mx-auto max-w-6xl">

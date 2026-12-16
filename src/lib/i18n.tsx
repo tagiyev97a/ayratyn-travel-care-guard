@@ -38,7 +38,7 @@ export const ui = {
   services: { tk: "Hyzmatlarymyz", en: "Our services", ru: "Наши услуги" },
   rights: { tk: "Ähli hukuklar goralan.", en: "All rights reserved.", ru: "Все права защищены." },
   other: { tk: "Beýleki hyzmat", en: "Other service", ru: "Другая услуга" },
-  certificates: { tk: "Şahadatnamalar", en: "Certifications", ru: "Сертификаты" },
+  certificates: { tk: "Şahadatnamalar we hasaba alyş", en: "Certifications & registrations", ru: "Сертификаты и регистрации" },
   certIntro: {
     tk: "Hyzmatlarymyz halkara standartlaryna laýyklykda ýerine ýetirilýär.",
     en: "Our services are delivered in line with international standards.",

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useLang, ui } from "@/lib/i18n";
 import agencyLogo from "@/assets/ayratyn-thy.png.asset.json";
-import tidsLogo from "@/assets/iata-tids.png";
+import tidsLogo from "@/assets/iata-tids.webp";
 import { Button } from "@/components/ui/button";
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
 
@@ -107,7 +107,7 @@ export function TidsRegistration() {
       <div className="mx-auto max-w-6xl px-6 py-10 md:py-14">
         <div className="grid gap-6 border border-l-4 border-l-primary bg-card p-6 md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:p-8">
           <div className="flex min-w-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <img src={tidsLogo} alt="IATA TIDS Recognition Stamp" width={338} height={339} loading="lazy" className="h-auto w-32 shrink-0 object-contain" />
+            <img src={tidsLogo} alt="IATA TIDS Recognition Stamp" width={2000} height={2000} loading="lazy" className="h-auto w-32 shrink-0 object-contain" />
             <div className="min-w-0">
             <h2 id="tids-title" className="font-display text-2xl font-medium leading-tight md:text-3xl">{c.title}</h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{c.description}</p>
